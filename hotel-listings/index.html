@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sarai — Find your next stay</title>
+<meta name="description" content="Browse and discover hotels across India — search by city, filter by price and rating, and save your favourites." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Public+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">&#9670;</span>
+      <span class="brand-name">Sarai</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#explore">Explore</a>
+      <a href="#" id="navFavorites">Saved</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div class="hero-content">
+        <p class="eyebrow" id="heroEyebrow">Loading stays…</p>
+        <h1 class="hero-title">Find your next <em>sarai</em>.</h1>
+        <p class="hero-lede">A sarai was once a wayside inn for travellers crossing India — a place to rest before the next leg of the journey. Consider this its modern shelf: hundreds of stays across the country, ready to search.</p>
+
+        <form class="search-form" id="searchForm" role="search">
+          <label class="visually-hidden" for="searchInput">Search by hotel name or city</label>
+          <input type="search" id="searchInput" placeholder="Search by hotel name or city…" autocomplete="off" />
+          <button type="submit">Search</button>
+        </form>
+
+        <dl class="hero-stats" id="heroStats" aria-live="polite">
+          <div><dt>Stays</dt><dd id="statCount">—</dd></div>
+          <div><dt>Cities</dt><dd id="statCities">—</dd></div>
+          <div><dt>From</dt><dd id="statFrom">—</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-marquee" id="heroMarquee" aria-hidden="true">
+        <div class="marquee-col marquee-col--down" id="marqueeCol1"></div>
+        <div class="marquee-col marquee-col--up" id="marqueeCol2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTERS -->
+  <section class="filters" id="explore" aria-label="Filter stays">
+    <div class="wrap">
+      <div class="filter-row filter-row--chips">
+        <span class="filter-label">City</span>
+        <div class="chip-group" id="locationChips"></div>
+      </div>
+
+      <div class="filter-row filter-row--controls">
+        <div class="control price-control">
+          <label for="priceRange">Max price <span class="mono" id="priceValue">—</span></label>
+          <input type="range" id="priceRange" />
+        </div>
+
+        <div class="control rating-control">
+          <span class="filter-label">Rating</span>
+          <div class="segmented" id="ratingSegmented" role="group" aria-label="Filter by rating">
+            <button type="button" class="active" data-rating="0">Any</button>
+            <button type="button" data-rating="3">3+</button>
+            <button type="button" data-rating="4">4+</button>
+            <button type="button" data-rating="4.5">4.5+</button>
+          </div>
+        </div>
+
+        <div class="control sort-control">
+          <label for="sortSelect">Sort</label>
+          <select id="sortSelect">
+            <option value="recommended">Recommended</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="rating-desc">Rating: high to low</option>
+            <option value="name-asc">Name: A–Z</option>
+          </select>
+        </div>
+
+        <button type="button" class="pill-btn" id="favoritesToggle">
+          <span class="heart-icon" aria-hidden="true">&#9825;</span> Saved (<span id="favCount">0</span>)
+        </button>
+        <button type="button" class="text-btn" id="resetFilters">Reset filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="results">
+    <div class="wrap">
+      <p class="results-meta" id="resultsCount" aria-live="polite"></p>
+      <div class="grid" id="hotelGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>No stays match your filters yet. Try widening your search.</p>
+      <p class="error-state" id="errorState" hidden>
+        We couldn't reach the hotel directory just now. <button type="button" id="retryBtn" class="text-btn">Try again</button>
+      </p>
+      <div class="load-more-wrap">
+        <button type="button" id="loadMoreBtn" hidden>Show more stays</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="about">
+  <div class="wrap footer-inner">
+    <div>
+      <span class="brand-mark" aria-hidden="true">&#9670;</span>
+      <span class="brand-name">Sarai</span>
+      <p class="footer-note">A demo hotel directory built on the Demo Hotels API. Listings and photos are for demonstration only — bookings are not real.</p>
+    </div>
+    <p class="footer-credit">Data via demohotelsapi.pythonanywhere.com</p>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+
+    <div class="modal-gallery">
+      <button type="button" class="gallery-nav gallery-nav--prev" id="galleryPrev" aria-label="Previous photo">&#8249;</button>
+      <img id="galleryMain" src="" alt="" />
+      <button type="button" class="gallery-nav gallery-nav--next" id="galleryNext" aria-label="Next photo">&#8250;</button>
+      <div class="gallery-thumbs" id="galleryThumbs"></div>
+    </div>
+
+    <div class="modal-info">
+      <div class="modal-info-head">
+        <h2 id="modalName"></h2>
+        <button type="button" class="heart-btn" id="modalHeart" aria-label="Save to favourites">&#9825;</button>
+      </div>
+      <p class="modal-location" id="modalLocation"></p>
+      <div class="modal-badges">
+        <span class="badge badge--rating" id="modalRating"></span>
+        <span class="badge badge--price" id="modalPrice"></span>
+      </div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <button type="button" class="book-btn" id="bookBtn">Reserve this stay</button>
+      <p class="book-note">Demo booking — no payment is taken and no reservation is made.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
